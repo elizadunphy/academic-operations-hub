@@ -12,6 +12,10 @@ The project demonstrates how Microsoft 365, process automation, business intelli
 
 It is an independent proof of concept developed using simulated academic data.
 
+![Academic Operations Hub](09_Screenshots/01_Academic_Operations_Hub.png)
+
+*SharePoint operational workspace — academic year 2027/28.*
+
 ## 🔍 1. Situation
 
 Academic operations teams manage a wide range of interconnected activities, including student administration, staff recruitment, teaching schedules, training, room allocation and finance submissions.
@@ -37,6 +41,10 @@ The solution needed to be accessible to operational staff, reduce repetitive adm
 
 Defined the business and functional requirements, operational processes, data relationships and system architecture.
 
+Synthetic datasets were developed with AI assistance, prepared in Excel and converted to CSV for initial ingestion into SharePoint.
+
+[View project documentation](01_Documentation/) | [View data preparation](02_Data/)
+
 ### 🗂️ Centralised Operational Management
 
 Developed a SharePoint-based workspace containing 15 structured operational registers covering:
@@ -49,26 +57,56 @@ Developed a SharePoint-based workspace containing 15 structured operational regi
 - Training and teaching delivery.
 - Teaching payments and finance submissions.
 
+[View SharePoint implementation](03_SharePoint/)
+
 ### 🔄 Process Automation
 
-Implemented a recruitment communication workflow using Power Automate, Outlook and Microsoft Forms to support staff invitations and availability collection.
+Implemented a recruitment invitation workflow using Power Automate and Outlook.
+
+Microsoft Forms supports structured information collection across four operational areas:
+
+- Recruitment and availability.
+- Academic staff training.
+- Teaching delivery confirmation.
+- Teaching session change requests.
+
+[View Power Automate workflow](04_Power_Automate/01_Recruitment_Invitation_Workflow.png) | [View Microsoft Forms](05_Microsoft_Forms/)
 
 ### 📊 Business Intelligence
 
-Developed six Power BI reporting pages:
+Developed six Power BI reporting pages covering academic activity, operational performance, recruitment, teaching delivery and simulated finance submissions.
 
-- Overview.
-- Programmes & Students.
-- Teaching & Rooms.
-- Recruitment & Training.
-- Operational Tasks.
-- Delivery & Finance Submissions.
+![Power BI Operational Overview](06_Power_BI/Operations-Hub-Overview.png)
+
+*Academic operations overview showing programme activity, student registration and operational task status.*
+
+| Report | Dashboard |
+|---|---|
+| Overview | [View dashboard](06_Power_BI/Operations-Hub-Overview.png) |
+| Programmes & Students | [View dashboard](06_Power_BI/Operations-Hub-Programmes-and-Students.png) |
+| Teaching & Rooms | [View dashboard](06_Power_BI/Operations-Hub-Teaching-and-Rooms.png) |
+| Recruitment & Training | [View dashboard](06_Power_BI/Operations-Hub-Recruitment-and-Training.png) |
+| Operational Tasks | [View dashboard](06_Power_BI/Operations-Hub-Operational-Tasks.png) |
+| Delivery & Finance Submissions | [View dashboard](06_Power_BI/Operations-Hub-Delivery-and-Finance.png) |
+
+[View reporting documentation](06_Power_BI/)
 
 ### 📑 Live Operational Reporting
 
 Configured six direct reporting links within SharePoint, allowing coordinators to access filtered operational records without requiring AI or a Power BI dashboard refresh.
 
-These reports cover recruitment, operational tasks, teaching allocation, staff training, finance and room management.
+The reports cover:
+
+- Staffing shortfalls.
+- Outstanding tasks.
+- Teaching allocation gaps.
+- Outstanding training.
+- Pending payments.
+- Room availability.
+
+![Staffing Shortfalls Report](03_SharePoint/01_Staffing_Shortfalls.png)
+
+*Example of a filtered SharePoint operational report.*
 
 ### 🤖 AI-Assisted Operations
 
@@ -83,6 +121,8 @@ The assistant supports:
 - Preparation of management briefings.
 
 The AI assistant operates as a decision-support tool. Operational decisions and record updates remain under human control.
+
+[View AI assistant configuration](07_AI_Operations_Assistant/) | [View assistant instructions](07_AI_Operations_Assistant/Assistant_Instructions.md)
 
 ## ✅ 4. Result
 
@@ -116,6 +156,10 @@ Analysis of the connected SharePoint data identified:
 
 The assistant generated recommendations for coordinator review without modifying operational records.
 
+A particularly useful finding was that a recruitment campaign exceeding its staffing target still contained an unallocated teaching session and a staff scheduling conflict. This demonstrated the value of reviewing information across multiple operational registers.
+
+[View AI functional test report (PDF)](08_Testing/AI_Assistant_Functional_Test_Public.pdf)
+
 ### Operational Benefits
 
 The prototype demonstrates the potential to improve:
@@ -141,14 +185,32 @@ The solution consists of five interconnected layers.
 | Reporting | Power BI and filtered SharePoint views |
 | AI | Interactive operational analysis through ChatGPT |
 
-SharePoint acts as the central operational data source. Reporting and AI-assisted analysis provide different methods of reviewing the operational information.
+```mermaid
+flowchart TD
+    A[Excel Source Data] --> B[CSV Import Files]
+    B --> C[SharePoint Operational Registers]
+    C --> D[Academic Operations Hub]
+    C --> E[Power Automate]
+    E --> F[Outlook Communications]
+    G[Microsoft Forms] --> H[Coordinator Review]
+    H --> C
+    C --> I[Power BI Reporting]
+    C --> J[Live Operational Reports]
+    C --> K[AI Operations Assistant]
+    I --> L[Operational Decision Support]
+    J --> L
+    K --> L
+    L --> M[Human Review and Approval]
+```
+
+SharePoint acts as the central operational data source. Reporting and AI-assisted analysis provide different methods of reviewing operational information.
 
 ## 🛠️ Technology
 
 | Technology | Purpose |
 |---|---|
 | SharePoint Online | Central workspace and operational registers |
-| Microsoft Forms | Staff availability collection |
+| Microsoft Forms | Structured operational information collection |
 | Power Automate | Process automation |
 | Microsoft Outlook | Recruitment communications |
 | Power BI | Business intelligence and reporting |
@@ -156,26 +218,33 @@ SharePoint acts as the central operational data source. Reporting and AI-assiste
 | Excel and CSV | Data preparation and initial population |
 | ChatGPT | AI-assisted operational analysis |
 
-## 🖥️ System Demonstration
+## 📁 Repository Structure
 
-The project demonstrates the following operational capabilities:
+| Folder | Contents |
+|---|---|
+| [📋 01_Documentation](01_Documentation/) | Requirements, architecture, workflows and SOP |
+| [📊 02_Data](02_Data/) | Synthetic source datasets and CSV import files |
+| [🗂️ 03_SharePoint](03_SharePoint/) | Operational workspace configuration and live reporting evidence |
+| [🔄 04_Power_Automate](04_Power_Automate/) | Recruitment invitation workflow |
+| [📝 05_Microsoft_Forms](05_Microsoft_Forms/) | Operational forms and availability collection |
+| [📈 06_Power_BI](06_Power_BI/) | Six analytical reporting dashboards |
+| [🤖 07_AI_Operations_Assistant](07_AI_Operations_Assistant/) | AI implementation, instructions and governance |
+| [🧪 08_Testing](08_Testing/) | Functional testing and validation evidence |
+| [🖥️ 09_Screenshots](09_Screenshots/) | Academic Operations Hub homepage |
 
-- Academic Operations Hub homepage.
-- Structured operational registers.
-- Recruitment and availability workflows.
-- Power BI management dashboards.
-- Live operational reports.
-- AI-assisted operational analysis.
+## 📚 Project Documentation
 
-## 📁 Project Documentation
+The project is supported by three formal documents.
 
-The project is supported by three formal documents:
-
-- Business and Functional Requirements.
-- System Architecture and Workflows.
-- Standard Operating Procedure.
+| Document | Purpose |
+|---|---|
+| [Business and Functional Requirements](01_Documentation/Academic_Operations_Hub_Requirements_v1.1.docx) | Business objectives, project scope, requirements and acceptance criteria |
+| [System Architecture and Workflows](01_Documentation/Academic_Operations_Hub_Architecture_and_Workflows_v1.1.docx) | Data relationships, system architecture, workflows, reporting and AI integration |
+| [Standard Operating Procedure](01_Documentation/Academic_Operations_Hub_SOP_v1.1.docx) | Operational guidance and system procedures |
 
 Supporting evidence includes system screenshots, workflow configurations, reporting outputs and functional testing.
+
+Individual repository sections reference the relevant design documentation to maintain traceability between requirements, implementation and validation.
 
 ## 🧪 Testing and Validation
 
@@ -188,6 +257,10 @@ Functional testing included:
 
 The six live operational report links have been configured. Individual link validation and a full automation audit remain outside the completed testing scope.
 
+The AI functional test documents both the initial connection limitation and subsequent successful retrieval and analysis of SharePoint records.
+
+[View testing documentation and evidence](08_Testing/)
+
 ## 🔐 Limitations and Governance
 
 The solution is a portfolio prototype using simulated data. It is not a production academic management system.
@@ -199,6 +272,8 @@ Power BI access is subject to licensing and permissions. The dashboard preview d
 Teaching payment records are simulated. No actual payments are processed.
 
 Production deployment would require further security, privacy, licensing and operational validation.
+
+Public project evidence excludes private connection details and personal contact information.
 
 ## 💡 Skills Demonstrated
 
