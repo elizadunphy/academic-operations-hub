@@ -1,24 +1,78 @@
 # 📊 Project Data
 
-This folder contains the simulated datasets supporting the Academic Operations Hub.
+## 1. Purpose
 
-## Data Domains
+This folder contains the simulated datasets developed to support the design, implementation and functional testing of the Academic Operations Hub.
 
-- Academic programmes and modules.
-- Student registration.
-- Academic and operational staff.
-- Rooms and teaching schedules.
-- Operational tasks.
-- Staff recruitment and availability.
-- Training and teaching delivery.
-- Simulated teaching payments.
+The data was designed to represent a realistic academic administration environment for the 2027/28 academic year.
 
-## Data Preparation
+## 2. Data Creation
 
-Excel and CSV files were used to prepare and populate structured SharePoint lists, providing the foundation for operational workflows, Power BI reporting and AI-assisted analysis.
+Synthetic datasets were developed with AI assistance, based on the operational requirements and data relationships defined for the project.
 
-## 🔐 Data Privacy
+The datasets represent interconnected academic administration activities, including programme management, student registration, staffing, teaching schedules, room allocation and operational task management.
 
-All operational datasets are simulated for demonstration purposes. Personal contact information, account credentials and private system details are excluded from the public repository.
+Unique identifiers were used to support relationships between operational records.
+
+## 3. Data Preparation and Ingestion
+
+The original datasets were prepared in Microsoft Excel and subsequently converted to CSV format for ingestion into SharePoint.
+
+The initial data ingestion populated nine operational lists containing 525 records.
+
+| Dataset | Records |
+|---|---:|
+| Programmes | 3 |
+| Academic Staff | 28 |
+| Operational Staff | 5 |
+| Rooms | 19 |
+| Modules | 11 |
+| Programme Modules | 12 |
+| Students | 300 |
+| Teaching Sessions | 57 |
+| Operational Tasks | 90 |
+| **Total** | **525** |
+
+Six additional operational registers were subsequently introduced to support recruitment, training, teaching delivery and simulated finance submissions.
+
+## 4. Data Lifecycle
+
+```mermaid
+flowchart TD
+    A[Business and Functional Requirements] --> B[Data Structure and Relationships]
+    B --> C[Synthetic Data Creation]
+    C --> D[Excel Source Workbooks]
+    D --> E[CSV Import Files]
+    E --> F[SharePoint Operational Registers]
+    F --> G[Power Automate Workflows]
+    F --> H[Power BI Reporting]
+    F --> I[Live Operational Reports]
+    F --> J[AI-Assisted Analysis]
+```
+
+## 5. Folder Contents
+
+| Folder | Purpose |
+|---|---|
+| [01_Source_Excel](01_Source_Excel/) | Original Excel workbooks used during data preparation. |
+| [02_Import_CSV](02_Import_CSV/) | CSV datasets prepared for SharePoint ingestion. |
+
+The source and import files represent different stages of the data lifecycle and are retained for traceability and reproducibility.
+
+## 6. Related Design Documentation
+
+The data structure and ingestion process support the requirements and architecture defined in the following documents:
+
+- [Business and Functional Requirements](../01_Documentation/Academic_Operations_Hub_Requirements_v1.1.docx)
+- [System Architecture and Workflows](../01_Documentation/Academic_Operations_Hub_Architecture_and_Workflows_v1.1.docx)
+- [Standard Operating Procedure](../01_Documentation/Academic_Operations_Hub_SOP_v1.1.docx)
+
+## 7. Data Privacy and Governance
+
+All operational datasets are synthetic and intended for demonstration purposes.
+
+Public project files must exclude real email addresses, personal information, credentials and private system configuration details.
+
+The datasets are not intended for production academic administration or financial processing.
 
 [← Return to Project Overview](../README.md)
