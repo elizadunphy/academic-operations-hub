@@ -1,0 +1,20 @@
+﻿Room ID,Room Name,Room Type,Capacity,Facilities,Room Status
+LT001,Lecture Theatre 01,Lecture Theatre,150,"Projector, audio, lectern",Available
+LT002,Lecture Theatre 02,Lecture Theatre,150,"Projector, audio, lectern",Available
+CR001,Large Classroom 01,Classroom,80,"Projector, whiteboard",Available
+TR001,Tutorial Room 01,Tutorial Room,25,"Display, whiteboard",Available
+TR002,Tutorial Room 02,Tutorial Room,25,"Display, whiteboard",Available
+TR003,Tutorial Room 03,Tutorial Room,25,"Display, whiteboard",Available
+TR004,Tutorial Room 04,Tutorial Room,25,"Display, whiteboard",Available
+TR005,Tutorial Room 05,Tutorial Room,25,"Display, whiteboard",Available
+TR006,Tutorial Room 06,Tutorial Room,25,"Display, whiteboard",Available
+TR007,Tutorial Room 07,Tutorial Room,25,"Display, whiteboard",Available
+TR008,Tutorial Room 08,Tutorial Room,25,"Display, whiteboard",Available
+TR009,Tutorial Room 09,Tutorial Room,25,"Display, whiteboard",Available
+TR010,Tutorial Room 10,Tutorial Room,25,"Display, whiteboard",Available
+TR011,Tutorial Room 11,Tutorial Room,25,"Display, whiteboard",Available
+TR012,Tutorial Room 12,Tutorial Room,25,"Display, whiteboard",Available
+CL001,Computer Lab 01,Computer Laboratory,30,"30 computers, projector",Available
+CL002,Computer Lab 02,Computer Laboratory,30,"30 computers, projector",Available
+SL001,Science Lab 01,Science Laboratory,30,"Laboratory benches, safety equipment",Available
+SL002,Science Lab 02,Science Laboratory,30,"Laboratory benches, safety equipment",Available
