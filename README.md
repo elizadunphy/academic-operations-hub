@@ -65,7 +65,7 @@ The tests demonstrate how operational issues can be identified and reviewed usin
 [Data integrity and governance test](08_Testing/Data_Integrity_and_Governance_Test.md) | [AI functional test report (PDF)](08_Testing/AI_Assistant_Functional_Test_Public.pdf)
 
 
-## Technologies Used
+## 🛠️ Technologies Used
 
 Microsoft SharePoint, Power Automate, Microsoft Forms, Outlook, Power BI, PowerShell, Excel, CSV and ChatGPT.
 
