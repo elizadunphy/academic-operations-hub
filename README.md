@@ -16,6 +16,7 @@ It is an independent proof of concept developed using simulated academic data.
 
 *SharePoint operational workspace — academic year 2027/28.*
 
+
 ## 🔍 1. Operational Context
 
 Academic operations teams manage a wide range of interconnected activities, including student administration, staff recruitment, teaching schedules, training, room allocation and finance submissions.
@@ -28,6 +29,7 @@ When these activities are managed across separate spreadsheets, emails and docum
 - Monitor teaching delivery and training requirements.
 - Produce timely management reports.
 - Maintain visibility across multiple academic programmes.
+
 
 ## 🎯 2. Project Objectives
 
@@ -132,6 +134,7 @@ The assistant supports:
 The AI assistant operates as a decision-support tool with authorised access. Its instructions require review of source records, clear separation of findings and recommendations, and no autonomous record updates or communications. Operational decisions remain with the coordinator.
 
 [View AI assistant configuration](07_AI_Operations_Assistant/) | [View assistant instructions](07_AI_Operations_Assistant/Assistant_Instructions.md)
+
 
 ## ✅ 4. Project Outcomes
 
