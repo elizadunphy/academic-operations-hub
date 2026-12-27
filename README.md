@@ -4,6 +4,7 @@
 
 **Elizabeth Dunphy | December 2026**
 
+
 ## Project Overview
 
 The Academic Operations Hub is a prototype developed to support the coordination and administration of academic programmes. It brings programme information, student records, staff recruitment, teaching schedules, training, operational tasks and teaching payments into one SharePoint workspace.
@@ -14,9 +15,11 @@ The project demonstrates how Microsoft 365, process automation, reporting and AI
 
 *SharePoint operational workspace — academic year 2027/28.*
 
+
 ## Business Requirements
 
 Academic administration often involves managing information across spreadsheets, emails and separate systems. The aim was to create a central workspace that would help coordinators maintain accurate records, reduce repetitive administration, monitor outstanding actions and produce useful management reports.
+
 
 ## Solution and Implementation
 
@@ -34,6 +37,7 @@ Academic administration often involves managing information across spreadsheets,
 
 The other five reporting pages are available in the [Power BI folder](06_Power_BI/).
 
+
 ## Data Integrity, Data Governance and AI Governance
 
 Data integrity was reviewed across 965 records in the 15 SharePoint registers. The following controls were verified:
@@ -48,6 +52,7 @@ The AI assistant operates as a decision-support tool. Its instructions require a
 
 [Governance documentation](01_Documentation/Academic_Operations_Hub_Data_Integrity_and_Governance_v1.1.docx) | [PowerShell data quality script](03_SharePoint/Academic_Hub_Data_Quality_Check.ps1) | [AI assistant instructions](07_AI_Operations_Assistant/Assistant_Instructions.md)
 
+
 ## Testing and Results
 
 The demonstration covers three academic programmes, 300 students, 28 academic staff, 57 teaching sessions, 90 operational tasks and 12 recruitment campaigns.
@@ -59,9 +64,11 @@ The tests demonstrate how operational issues can be identified and reviewed usin
 
 [Data integrity and governance test](08_Testing/Data_Integrity_and_Governance_Test.md) | [AI functional test report (PDF)](08_Testing/AI_Assistant_Functional_Test_Public.pdf)
 
+
 ## Technologies Used
 
 Microsoft SharePoint, Power Automate, Microsoft Forms, Outlook, Power BI, PowerShell, Excel, CSV and ChatGPT.
+
 
 ## Supporting Documentation
 
@@ -72,6 +79,9 @@ Microsoft SharePoint, Power Automate, Microsoft Forms, Outlook, Power BI, PowerS
 | [Standard Operating Procedure](01_Documentation/Academic_Operations_Hub_SOP_v1.1.docx) | Guidance for operating the Hub |
 | [Data Integrity, Data Governance and AI Governance](01_Documentation/Academic_Operations_Hub_Data_Integrity_and_Governance_v1.1.docx) | Data controls, access permissions and human oversight |
 
+
 [Source datasets](02_Data/) | [Testing evidence](08_Testing/) | [Project documentation](01_Documentation/)
+
+
 
 **Elizabeth Dunphy** | [Professional Portfolio](https://elizadunphy.github.io/)
