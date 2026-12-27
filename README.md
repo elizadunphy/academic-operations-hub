@@ -16,7 +16,7 @@ It is an independent proof of concept developed using simulated academic data.
 
 *SharePoint operational workspace — academic year 2027/28.*
 
-## 🔍 1. Situation
+## 🔍 1. Operational Context
 
 Academic operations teams manage a wide range of interconnected activities, including student administration, staff recruitment, teaching schedules, training, room allocation and finance submissions.
 
@@ -29,13 +29,13 @@ When these activities are managed across separate spreadsheets, emails and docum
 - Produce timely management reports.
 - Maintain visibility across multiple academic programmes.
 
-## 🎯 2. Task
+## 🎯 2. Project Objectives
 
 The objective was to design and develop a centralised operational workspace that would bring these activities together.
 
 The solution needed to be accessible to operational staff, reduce repetitive administration and provide clear visibility of operational performance without significant additional technology expenditure.
 
-## ⚙️ 3. Action
+## ⚙️ 3. Solution Design and Implementation
 
 ### 📋 Requirements and Solution Design
 
@@ -58,6 +58,19 @@ Developed a SharePoint-based workspace containing 15 structured operational regi
 - Teaching payments and finance submissions.
 
 [View SharePoint implementation](03_SharePoint/)
+
+### 🔐 Data Integrity and Governance
+
+Reviewed the 15 SharePoint registers and used PowerShell to check and strengthen record identifiers, lookup relationships and version history.
+
+- Mandatory and unique record identifiers across all 15 lists.
+- Restricted deletion across all 26 lookup relationships.
+- Review of existing SharePoint access permissions.
+- Repeatable data quality checks for duplicate invitations, timetable conflicts, training readiness, recruitment responses and simulated payments.
+
+The data quality check is run on demand and reports exceptions for coordinator review without changing operational records.
+
+[View governance documentation](01_Documentation/Academic_Operations_Hub_Data_Integrity_and_Governance_v1.2.docx) | [View data quality script](03_SharePoint/Academic_Hub_Data_Quality_Check.ps1) | [View testing evidence](08_Testing/Data_Integrity_and_Governance_Test.md)
 
 ### 🔄 Process Automation
 
@@ -104,10 +117,6 @@ The reports cover:
 - Pending payments.
 - Room availability.
 
-![Staffing Shortfalls Report](03_SharePoint/01_Staffing_Shortfalls.png)
-
-*Example of a filtered SharePoint operational report.*
-
 ### 🤖 AI-Assisted Operations
 
 Introduced an interactive AI Operations Assistant using ChatGPT and an authorised SharePoint connection.
@@ -120,11 +129,11 @@ The assistant supports:
 - Prioritisation of outstanding actions.
 - Preparation of management briefings.
 
-The AI assistant operates as a decision-support tool. Operational decisions and record updates remain under human control.
+The AI assistant operates as a decision-support tool with authorised access. Its instructions require review of source records, clear separation of findings and recommendations, and no autonomous record updates or communications. Operational decisions remain with the coordinator.
 
 [View AI assistant configuration](07_AI_Operations_Assistant/) | [View assistant instructions](07_AI_Operations_Assistant/Assistant_Instructions.md)
 
-## ✅ 4. Result
+## ✅ 4. Project Outcomes
 
 The completed prototype provides a central operational workspace combining structured data, process automation, live reporting, business intelligence and AI-assisted analysis.
 
@@ -141,6 +150,7 @@ The completed prototype provides a central operational workspace combining struc
 | Operational tasks | 90 |
 | Recruitment campaigns | 12 |
 | SharePoint operational registers | 15 |
+| Records reviewed in data integrity assessment | 965 |
 | Power BI reporting pages | 6 |
 | Live operational report links | 6 |
 
@@ -159,6 +169,12 @@ The assistant generated recommendations for coordinator review without modifying
 A particularly useful finding was that a recruitment campaign exceeding its staffing target still contained an unallocated teaching session and a staff scheduling conflict. This demonstrated the value of reviewing information across multiple operational registers.
 
 [View AI functional test report (PDF)](08_Testing/AI_Assistant_Functional_Test_Public.pdf)
+
+### Data Quality Test
+
+The PowerShell check successfully reviewed 397 records across six operational registers and identified nine exceptions, including two campaign response discrepancies, two response-date issues, a room and a staff allocation conflict, and three training readiness issues. No duplicate invitations or payment calculation discrepancies were reported by the selected checks.
+
+[View data integrity and governance test](08_Testing/Data_Integrity_and_Governance_Test.md)
 
 ### Operational Benefits
 
@@ -214,7 +230,7 @@ SharePoint acts as the central operational data source. Reporting and AI-assiste
 | Power Automate | Process automation |
 | Microsoft Outlook | Recruitment communications |
 | Power BI | Business intelligence and reporting |
-| PowerShell | Configuration and bulk administration |
+| PowerShell | Configuration, bulk administration and data quality checks |
 | Excel and CSV | Data preparation and initial population |
 | ChatGPT | AI-assisted operational analysis |
 
@@ -222,9 +238,9 @@ SharePoint acts as the central operational data source. Reporting and AI-assiste
 
 | Folder | Contents |
 |---|---|
-| [📋 01_Documentation](01_Documentation/) | Requirements, architecture, workflows and SOP |
+| [📋 01_Documentation](01_Documentation/) | Requirements, architecture, workflows, SOP and governance |
 | [📊 02_Data](02_Data/) | Synthetic source datasets and CSV import files |
-| [🗂️ 03_SharePoint](03_SharePoint/) | Operational workspace configuration and live reporting evidence |
+| [🗂️ 03_SharePoint](03_SharePoint/) | Operational workspace configuration and data quality script |
 | [🔄 04_Power_Automate](04_Power_Automate/) | Recruitment invitation workflow |
 | [📝 05_Microsoft_Forms](05_Microsoft_Forms/) | Operational forms and availability collection |
 | [📈 06_Power_BI](06_Power_BI/) | Six analytical reporting dashboards |
@@ -234,13 +250,14 @@ SharePoint acts as the central operational data source. Reporting and AI-assiste
 
 ## 📚 Project Documentation
 
-The project is supported by three formal documents.
+The project is supported by four formal documents.
 
 | Document | Purpose |
 |---|---|
-| [Business and Functional Requirements](01_Documentation/Academic_Operations_Hub_Requirements_v1.1.docx) | Business objectives, project scope, requirements and acceptance criteria |
-| [System Architecture and Workflows](01_Documentation/Academic_Operations_Hub_Architecture_and_Workflows_v1.1.docx) | Data relationships, system architecture, workflows, reporting and AI integration |
-| [Standard Operating Procedure](01_Documentation/Academic_Operations_Hub_SOP_v1.1.docx) | Operational guidance and system procedures |
+| [Business and Functional Requirements](01_Documentation/Academic_Operations_Hub_Requirements_v1.2.docx) | Business objectives, project scope, requirements and acceptance criteria |
+| [System Architecture and Workflows](01_Documentation/Academic_Operations_Hub_Architecture_and_Workflows_v1.2.docx) | Data relationships, system architecture, workflows, reporting and AI integration |
+| [Standard Operating Procedure](01_Documentation/Academic_Operations_Hub_SOP_v1.2.docx) | Operational guidance and system procedures |
+| [Data Integrity, Data Governance and AI Governance](01_Documentation/Academic_Operations_Hub_Data_Integrity_and_Governance_v1.2.docx) | Data integrity controls, SharePoint access, AI oversight and data quality review |
 
 Supporting evidence includes system screenshots, workflow configurations, reporting outputs and functional testing.
 
@@ -254,6 +271,7 @@ Functional testing included:
 - Recruitment communications and availability workflow testing, as confirmed by the project owner.
 - Power BI reporting and data refresh.
 - AI-assisted analysis of connected SharePoint records.
+- Data integrity settings and PowerShell data quality checks.
 
 The six live operational report links have been configured. Individual link validation and a full automation audit remain outside the completed testing scope.
 
@@ -265,13 +283,13 @@ The AI functional test documents both the initial connection limitation and subs
 
 The solution is a portfolio prototype using simulated data. It is not a production academic management system.
 
-The AI assistant requires an authorised ChatGPT account with SharePoint connected. It is launched separately from SharePoint and does not perform autonomous operational actions. Automatic activation of the saved assistant skill has not been verified.
+The AI assistant requires an authorised ChatGPT account with SharePoint connected. It is launched separately from SharePoint. Its instructions prohibit autonomous operational actions; no technical restriction of the connector's write permissions is claimed. Automatic activation of the saved skill has not been verified.
 
 Power BI access is subject to licensing and permissions. The dashboard preview displayed within SharePoint is static.
 
 Teaching payment records are simulated. No actual payments are processed.
 
-Production deployment would require further security, privacy, licensing and operational validation.
+The SharePoint group permissions were reviewed for this prototype. Production deployment would require further security, privacy, licensing and operational validation.
 
 Public project evidence excludes private connection details and personal contact information.
 
