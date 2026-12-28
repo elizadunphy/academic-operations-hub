@@ -1,3 +1,8 @@
+## Project Disclaimer
+
+This project is an independent proof of concept developed for professional development and portfolio purposes. All operational data, documents, procedures and workflows are fictional or generalised. The project does not represent the internal systems, policies or operational practices of any specific institution.
+
+
 # 🎓 Academic Operations Hub
 
 ### Academic administration, reporting and AI-assisted operations
